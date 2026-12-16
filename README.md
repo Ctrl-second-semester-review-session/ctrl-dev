@@ -20,7 +20,7 @@
 - レビュアーは動作確認・コードの可読性・ルール遵守を確認したうえで Approve する
 
 ## 3. タスク管理（Issue / Projects）
-- **Notion 開発ホーム**：<https://app.notion.com/p/437326bf4c2381bd9967f571e48146b1?v=437326bf4c23818eb1b8000cec481fa6&source=copy_link>
+- **Notion 開発ホーム**：<https://app.notion.com/p/437326bf4c2381fd960dc5074a6f2328>
 - **運用方針**：全体のタスクはNotion、コードの作業はIssueで管理します。
 - 作業を始める前に必ず **Issue** を作成し、担当者（Assignees）・期限・完了条件を設定する
 - GitHub Projects のステータス（**未着手 → 作業中 → レビュー中 → 完了**）を進捗に合わせて更新する
