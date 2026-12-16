@@ -27,7 +27,7 @@
 - 作業完了後は Issue に作業結果をコメントして Close する
 
 ## 4. 使用技術（予定）
-- **Frontend**: 未
+- **Frontend**: React / TypeScript（予定）
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
 - **Test**: 未
