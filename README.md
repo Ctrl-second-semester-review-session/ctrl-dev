@@ -24,9 +24,15 @@
 - **運用方針**：全体のタスクはNotion、コードの作業はIssueで管理します。
 - 作業を始める前に必ず **Issue** を作成し、担当者（Assignees）・期限・完了条件を設定する
 - GitHub Projects のステータス（**未着手 → 作業中 → レビュー中 → 完了**）を進捗に合わせて更新する
+- 
 - 作業完了後は Issue に作業結果をコメントして Close する
 
-## 4. 使用技術（予定）
+## 4. 企画書/要件定義書URL
+-　**企画書**:<https://docs.google.com/spreadsheets/d/146jR5411D8v1JbmlRgEv7RwPc3QrmH4aqANmF3XVlp0/edit?usp=sharing>. 
+
+-　**要件定義書**:作業中
+
+## 5. 使用技術（予定）
 - **Frontend**: React / TypeScript（予定）
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
