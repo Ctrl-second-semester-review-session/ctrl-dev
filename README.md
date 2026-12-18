@@ -35,7 +35,7 @@
 -　**設計書**:未定
 
 ## 5. 使用技術（予定）
-- **Frontend**: React / TypeScript（予定）
+- **Frontend**: React / TypeScript
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
 - **Test**: 未
