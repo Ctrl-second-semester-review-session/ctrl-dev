@@ -32,6 +32,8 @@
 
 -　**要件定義書**:作業中
 
+-　**設計書**:未定
+
 ## 5. 使用技術（予定）
 - **Frontend**: React / TypeScript（予定）
 - **Backend**: Java / Spring Boot
