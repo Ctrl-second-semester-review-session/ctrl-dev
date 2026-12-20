@@ -30,7 +30,7 @@
 ## 4. 企画書/要件定義書URL
 -　**企画書**:<https://docs.google.com/spreadsheets/d/146jR5411D8v1JbmlRgEv7RwPc3QrmH4aqANmF3XVlp0/edit?usp=sharing>. 
 
--　**要件定義書**:作業中
+-　**要件定義書**:<https://docs.google.com/spreadsheets/d/1TtTUbYMU0Rhc9OuVXZmDPtp7xL9XY_JlSeyNUEjbzS8/edit?usp=sharing>
 
 -　**設計書**:未定
 
