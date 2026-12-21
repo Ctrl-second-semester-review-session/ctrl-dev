@@ -28,13 +28,9 @@
 - 作業完了後は Issue に作業結果をコメントして Close する
 
 ## 4. 企画書/要件定義書URL
--　**企画書**:<https://docs.google.com/spreadsheets/d/146jR5411D8v1JbmlRgEv7RwPc3QrmH4aqANmF3XVlp0/edit?usp=sharing>. 
+-　資料は講師に直接共有しています
 
--　**要件定義書**:<https://docs.google.com/spreadsheets/d/1TtTUbYMU0Rhc9OuVXZmDPtp7xL9XY_JlSeyNUEjbzS8/edit?usp=sharing>
-
--　**設計書**:未定
-
-## 5. 使用技術（予定）
+## 5. 使用技術
 - **Frontend**: React / TypeScript
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
