@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: issueの見方・書き方
+    url: https://github.com/Ctrl-second-semester-review-session/ctrl-dev/blob/main/docs/issue-guide.md
+    about: 初めて作る人・見る人は、先にここを読んでください
