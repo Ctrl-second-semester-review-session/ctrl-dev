@@ -31,3 +31,9 @@
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
 - **Test**: 未
+
+## 5. ローカル環境構築・データベース作成
+1. PostgreSQL（15 以上）を起動する
+2. `pochitto_kaeru` データベースを作成する
+   ```sql
+   CREATE DATABASE pochitto_kaeru;
