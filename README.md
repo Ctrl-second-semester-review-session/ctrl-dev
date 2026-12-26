@@ -1,6 +1,11 @@
 # 後期審査会 チーム開発リポジトリ
 
-※アプリテーマ：未決定（確定次第更新）
+### アプリテーマ：ポチッとカエル
+
+> **基本ルール**
+> - `main` / `develop` への **直接 push は禁止**
+> - PR は **自分以外のメンバー1人以上の Approve** が必須
+> - **GitHubに個人名の入った資料（企画書・要件定義書・Notion）のURLは載せない**
 
 ## 1. ブランチ運用ルール
 - **`main` ブランチに直接 push しない**
@@ -16,18 +21,116 @@
 
 ## 2. プルリクエスト（PR）・レビューのルール
 - **自分以外のメンバー1人以上がレビューで OK（Approve）してから merge する**
-- PR作成時は関連する Issue 番号（例: `Close #2`）を必ず記載する
+- PR作成時は関連する Issue 番号（例: `Refs #2`）を必ず記載する
 - レビュアーは動作確認・コードの可読性・ルール遵守を確認したうえで Approve する
 
-## 3. タスク管理（Issue / Projects）
-- **Notion 開発ホーム**：<https://app.notion.com/p/437326bf4c2381bd9967f571e48146b1?v=437326bf4c23818eb1b8000cec481fa6&source=copy_link>
-- **運用方針**：全体のタスクはNotion、コードの作業はIssueで管理します。
-- 作業を始める前に必ず **Issue** を作成し、担当者（Assignees）・期限・完了条件を設定する
-- GitHub Projects のステータス（**未着手 → 作業中 → レビュー中 → 完了**）を進捗に合わせて更新する
-- 作業完了後は Issue に作業結果をコメントして Close する
+## 3. タスク管理 (Issue / Projects)
+- **運用方針**：タスクとスケジュールは **Issue** と **Projects** で管理
+- 作業を始める前に必ず **Issue** を作成し、担当者 (Assignees)・期限・完了条件を設定する
+- GitHub Projects のステータス (**未着手 → 作業中 → レビュー中 → 完了**) を進捗に合わせて更新する
+- **クローズのルール**：「レビュー中」は確認待ちのため **Issue は閉じない (Open のままにする)**。
+ 確認・レビューが終わり、ステータスを **「完了」に変更したタイミングで Issue を PLがClose** する
+- 作業が終わったら Issue に「結果」をコメントし、`レビュー中` にする（自分では閉じない）
+- 詳しい書き方・使い方は [issueの見方・書き方](docs/issue-guide.md) にそろえる
 
-## 4. 使用技術（予定）
-- **Frontend**: 未
+## 4. 資料
+- 企画書・要件定義書・Notionのリンクは、個人名を含むためGitHubには記載せず、**講師に直接共有**しています
+
+## 5. 使用技術
+- **Frontend**: React / TypeScript
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
-- **Test**: 未
+- **Test**:　JUnit / Gradle（./gradlew test）
+
+
+
+
+# ctrl-dev
+
+お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
+
+## ディレクトリ構成
+
+- `backend/` — Spring Boot（Java 21 / Spring Boot 4.1系 / Gradle 9系 / PostgreSQL）
+- `frontend/` — Vite 8系 + React 19.3 + TypeScript 6.0系
+
+## 前提環境
+
+- Java 21
+- Gradle（Wrapper `./gradlew` 利用可）
+- Node.js 24 以上（実測: `v24.18.0`）/ npm
+- PostgreSQL 15 以上（Homebrew 実測: `17.12` / ローカル DB: `pochitto_kaeru`）
+
+## データベース作成・初期化（`pochitto_kaeru`）
+
+PostgreSQL を起動したうえで、`pochitto_kaeru` データベースを作成します。
+
+```bash
+brew services start postgresql@17
+pg_isready -h localhost -p 5432
+psql -h localhost -U postgres -c "CREATE DATABASE pochitto_kaeru;"
+
+```
+
+`application.properties` に `spring.sql.init.mode=always` が設定されていても、環境やブランチ状態によっては自動適用されず `/api/health/db` が 500 になることがあります。必要に応じて `schema.sql` を手動適用してください。
+
+```bash
+psql -h localhost -U postgres -d pochitto_kaeru -f backend/src/main/resources/schema.sql
+psql -h localhost -U postgres -d pochitto_kaeru -c "\dt"
+
+```
+
+## バックエンド（Eclipse / STS）セットアップ
+
+1. Eclipse に `backend/` を既存の Gradle プロジェクトとしてインポートする（`settings.gradle` の `rootProject.name` は既存プロジェクトとの衝突を避けるため `ctrl-dev-backend` に設定）。
+2. 実行構成 `ctrl-dev-backend - CtrlDevApplication` の **環境** タブに以下を設定する。
+* `SPRING_DATASOURCE_URL`: `jdbc:postgresql://localhost:5432/pochitto_kaeru`
+* `SPRING_DATASOURCE_USERNAME`: `<DBユーザー名>`
+* `SPRING_DATASOURCE_PASSWORD`: `<DBパスワード>`
+
+
+3. `CtrlDevApplication.java` を Spring Boot アプリケーションとして起動する（ポート `8080`）。
+
+### DB 疎通確認
+
+```bash
+curl -s http://localhost:8080/api/health/db
+
+```
+
+期待されるレスポンス例:
+
+```json
+{"healthCheckRows":1,"status":"ok"}
+
+```
+
+## テスト実行（DB・環境変数が必要）
+
+`./gradlew bootRun` だけでなく **`./gradlew test` の実行にも PostgreSQL の起動と環境変数（`SPRING_DATASOURCE_*`）が必要**です。
+
+```bash
+export SPRING_DATASOURCE_URL="jdbc:postgresql://localhost:5432/pochitto_kaeru"
+export SPRING_DATASOURCE_USERNAME="postgres"
+export SPRING_DATASOURCE_PASSWORD="<DBパスワード>"
+
+cd backend
+./gradlew test
+
+```
+
+## フロントエンド起動・ビルド
+
+```bash
+cd frontend
+npm install
+npm run build
+npm run dev
+
+```
+
+ブラウザで `http://localhost:5173/` を開き、画面表示と `/api/health/db` の疎通・CORS エラーがないことを確認する。
+起動直後や再起動前後に `DB疎通エラー: Failed to fetch` が出ても、バックエンド起動完了・ポート／CORS 状態が整った後に再読み込みして `DB疎通: ok（件数: 1）` になれば問題ありません。
+
+
+
