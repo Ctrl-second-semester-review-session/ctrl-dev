@@ -41,3 +41,55 @@
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
 - **Test**: 未
+
+
+# ctrl-dev（ポチッとカエル）
+
+お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
+
+## ディレクトリ構成
+
+- `backend/` — Spring Boot（Java 21 / Gradle / PostgreSQL）
+- `frontend/` — Vite + React + TypeScript
+
+## 前提環境
+
+- Java 21
+- Gradle（Wrapper `./gradlew` 利用可）
+- PostgreSQL（ローカル DB: `pochitto_kaeru`）
+- Node.js / npm
+
+## バックエンド（Eclipse / STS）セットアップ
+
+1. Eclipse に `backend/` を既存の Gradle プロジェクトとしてインポートする（`settings.gradle` の `rootProject.name` は既存プロジェクトとの衝突を避けるため `ctrl-dev-backend` に設定）。
+2. 実行構成 `ctrl-dev-backend - CtrlDevApplication` の **環境** タブに以下を設定する。
+   - `SPRING_DATASOURCE_URL`: `jdbc:postgresql://localhost:5432/pochitto_kaeru`
+   - `SPRING_DATASOURCE_USERNAME`: `<DBユーザー名>`
+   - `SPRING_DATASOURCE_PASSWORD`: `<DBパスワード>`
+3. `CtrlDevApplication.java` を Spring Boot アプリケーションとして起動する（ポート `8080`）。
+
+### DB 疎通確認
+
+```bash
+curl -s http://localhost:8080/api/health/db
+
+```
+
+
+期待されるレスポンス例:
+```json
+{"healthCheckRows":1,"status":"ok"}
+
+```
+
+
+## フロントエンド起動
+```bash
+cd frontend
+npm install
+npm run dev
+
+```
+
+
+ブラウザで http://localhost:5173/ を開き、画面表示と /api/health/db の疎通・CORS エラーがないことを確認する。
