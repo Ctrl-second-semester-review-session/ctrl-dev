@@ -1,4 +1,5 @@
-# 後期審査会 チーム開発リポジトリ
+
+
 
 ### アプリテーマ：ポチッとカエル
 
@@ -40,28 +41,25 @@
 - **Frontend**: React / TypeScript
 - **Backend**: Java / Spring Boot
 - **Database**: PostgreSQL
-- **Test**:　JUnit / Gradle（./gradlew test）
+- **Test**: JUnit / Gradle（`./gradlew test`）
 
-
-
-
-# ctrl-dev
+## 6. 環境構築
 
 お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
 
-## ディレクトリ構成
+### ディレクトリ構成
 
 - `backend/` — Spring Boot（Java 21 / Spring Boot 4.1系 / Gradle 9系 / PostgreSQL）
 - `frontend/` — Vite 8系 + React 19.3 + TypeScript 6.0系
 
-## 前提環境
+### 前提環境
 
 - Java 21
 - Gradle（Wrapper `./gradlew` 利用可）
 - Node.js 24 以上（実測: `v24.18.0`）/ npm
 - PostgreSQL 15 以上（Homebrew 実測: `17.12` / ローカル DB: `pochitto_kaeru`）
 
-## データベース作成・初期化（`pochitto_kaeru`）
+### データベース作成・初期化（`pochitto_kaeru`）
 
 PostgreSQL を起動したうえで、`pochitto_kaeru` データベースを作成します。
 
@@ -72,7 +70,9 @@ psql -h localhost -U postgres -c "CREATE DATABASE pochitto_kaeru;"
 
 ```
 
-`application.properties` に `spring.sql.init.mode=always` が設定されていても、環境やブランチ状態によっては自動適用されず `/api/health/db` が 500 になることがあります。必要に応じて `schema.sql` を手動適用してください。
+Homebrew 環境では `postgres` ユーザーが存在せず `-U postgres` が失敗することがあります。エラーが出たら、`-U` を自分の Mac のユーザー名（例: `utubari`）にして実行してください。
+
+必要に応じて `schema.sql` を手動適用してください。
 
 ```bash
 psql -h localhost -U postgres -d pochitto_kaeru -f backend/src/main/resources/schema.sql
@@ -80,7 +80,7 @@ psql -h localhost -U postgres -d pochitto_kaeru -c "\dt"
 
 ```
 
-## バックエンド（Eclipse / STS）セットアップ
+### バックエンド（Eclipse / STS）セットアップ
 
 1. Eclipse に `backend/` を既存の Gradle プロジェクトとしてインポートする（`settings.gradle` の `rootProject.name` は既存プロジェクトとの衝突を避けるため `ctrl-dev-backend` に設定）。
 2. 実行構成 `ctrl-dev-backend - CtrlDevApplication` の **環境** タブに以下を設定する。
@@ -91,7 +91,7 @@ psql -h localhost -U postgres -d pochitto_kaeru -c "\dt"
 
 3. `CtrlDevApplication.java` を Spring Boot アプリケーションとして起動する（ポート `8080`）。
 
-### DB 疎通確認
+#### DB 疎通確認
 
 ```bash
 curl -s http://localhost:8080/api/health/db
@@ -105,7 +105,7 @@ curl -s http://localhost:8080/api/health/db
 
 ```
 
-## テスト実行（DB・環境変数が必要）
+### テスト実行（DB・環境変数が必要）
 
 `./gradlew bootRun` だけでなく **`./gradlew test` の実行にも PostgreSQL の起動と環境変数（`SPRING_DATASOURCE_*`）が必要**です。
 
@@ -119,7 +119,7 @@ cd backend
 
 ```
 
-## フロントエンド起動・ビルド
+### フロントエンド起動・ビルド
 
 ```bash
 cd frontend
@@ -131,6 +131,3 @@ npm run dev
 
 ブラウザで `http://localhost:5173/` を開き、画面表示と `/api/health/db` の疎通・CORS エラーがないことを確認する。
 起動直後や再起動前後に `DB疎通エラー: Failed to fetch` が出ても、バックエンド起動完了・ポート／CORS 状態が整った後に再読み込みして `DB疎通: ok（件数: 1）` になれば問題ありません。
-
-
-
