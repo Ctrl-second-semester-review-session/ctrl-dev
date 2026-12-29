@@ -131,3 +131,45 @@ npm run dev
 
 ブラウザで `http://localhost:5173/` を開き、画面表示と `/api/health/db` の疎通・CORS エラーがないことを確認する。
 起動直後や再起動前後に `DB疎通エラー: Failed to fetch` が出ても、バックエンド起動完了・ポート／CORS 状態が整った後に再読み込みして `DB疎通: ok（件数: 1）` になれば問題ありません。
+
+
+---
+
+
+
+### 乗換API（NAVITIME API）の環境変数設定と疎通確認
+
+経路検索機能では **NAVITIME API** を利用します。APIキー本体はリポジトリ（GitHub）やチャットには直接書かず、必ず環境変数で渡してください。
+
+#### 環境変数名
+バックエンド（Eclipse の実行構成「環境」タブ、またはターミナル）に以下を設定します。
+
+- `NAVITIME_API_KEY`: `<各自で取得・共有されたAPIキー>`
+
+> **注意**
+> - APIキーの値は `application.properties` やソースコードに直書きしないでください。
+> - ターミナルで `bootRun` や `test` を実行する場合は、起動前に `export` してください。
+
+#### ターミナルでの設定・試し方
+
+```bash
+export NAVITIME_API_KEY="<APIキー>"
+
+cd backend
+./gradlew bootRun
+
+```
+
+バックエンド起動後、別ターミナルから `curl` で疎通確認を行います（実際のエンドポイントパスに合わせて調整してください）。
+
+```bash
+curl -s "http://localhost:8080/api/routes?from=<出発駅>&to=<到着駅>"
+
+```
+
+* 正常時: HTTP 200 と経路情報の JSON が返る
+* 異常時（`401` / `403` など）: `NAVITIME_API_KEY` が未設定、または値に誤りがないか確認する
+
+
+
+
