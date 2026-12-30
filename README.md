@@ -1,5 +1,5 @@
 
-
+# 後期審査会 チーム開発リポジトリ
 
 ### アプリテーマ：ポチッとカエル
 
@@ -45,6 +45,13 @@
 
 ## 6. 環境構築
 
+### リポジトリのクローン
+
+```bash
+git clone [https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git](https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git)
+cd ctrl-dev
+git checkout develop
+
 お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
 
 ### ディレクトリ構成
@@ -70,7 +77,7 @@ psql -h localhost -U postgres -c "CREATE DATABASE pochitto_kaeru;"
 
 ```
 
-Homebrew 環境では `postgres` ユーザーが存在せず `-U postgres` が失敗することがあります。エラーが出たら、`-U` を自分の Mac のユーザー名（例: `utubari`）にして実行してください。
+Homebrew 環境では `postgres` ユーザーが存在せず `-U postgres` が失敗することがあります。エラーが出たら、`-U` を自分の Mac のユーザー名（例: `自分のユーザー名`）にして実行してください。
 
 必要に応じて `schema.sql` を手動適用してください。
 
