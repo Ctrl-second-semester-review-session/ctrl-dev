@@ -139,37 +139,36 @@ npm run dev
 
 ### 乗換API（NAVITIME API）の環境変数設定と疎通確認
 
-経路検索機能では **NAVITIME API** を利用します。APIキー本体はリポジトリ（GitHub）やチャットには直接書かず、必ず環境変数で渡してください。
+経路検索機能では **NAVITIME API（RapidAPI）** を利用します。APIキーはチーム内で共有せず、**各自で RapidAPI のアカウントを作成して取得**し、必ず環境変数で渡してください。
 
 #### 環境変数名
 バックエンド（Eclipse の実行構成「環境」タブ、またはターミナル）に以下を設定します。
 
-- `NAVITIME_API_KEY`: `<各自で取得・共有されたAPIキー>`
+- `NAVITIME_API_KEY`: `<各自で取得したAPIキー>`
 
 > **注意**
-> - APIキーの値は `application.properties` やソースコードに直書きしないでください。
+> - APIキーの値は共有したり、`application.properties`・ソースコード・リポジトリ（GitHub）に直書きしたりしないでください。
 > - ターミナルで `bootRun` や `test` を実行する場合は、起動前に `export` してください。
 
-#### ターミナルでの設定・試し方
+#### ターミナルでの設定・試し方（直接疎通確認）
+
+アプリ側に経路検索エンドポイントがまだ実装されていないため、ここでは環境変数を使って **NAVITIME API（`route_transit`）を直接呼び出して** 疎通確認を行います。
 
 ```bash
-export NAVITIME_API_KEY="<APIキー>"
+# 1. 環境変数に各自で取得したAPIキーをセット
+export NAVITIME_API_KEY="<各自で取得したAPIキー>"
 
-cd backend
-./gradlew bootRun
+# 2. 乗換API（route_transit）を直接呼び出して確認（例: 東京駅→新宿駅）
+curl -s -G "[https://navitime-route-totalnavi.p.rapidapi.com/route_transit](https://navitime-route-totalnavi.p.rapidapi.com/route_transit)" \
+  -H "x-rapidapi-key: ${NAVITIME_API_KEY}" \
+  -H "x-rapidapi-host: navitime-route-totalnavi.p.rapidapi.com" \
+  --data-urlencode "start=35.681236,139.767125" \
+  --data-urlencode "goal=35.689607,139.700571" \
+  --data-urlencode "start_time=2026-12-30T19:00:00"
 
-```
+正常時: HTTP 200 と経路情報の JSON（items 配列など）が返る
 
-バックエンド起動後、別ターミナルから `curl` で疎通確認を行います（実際のエンドポイントパスに合わせて調整してください）。
-
-```bash
-curl -s "http://localhost:8080/api/routes?from=<出発駅>&to=<到着駅>"
-
-```
-
-* 正常時: HTTP 200 と経路情報の JSON が返る
-* 異常時（`401` / `403` など）: `NAVITIME_API_KEY` が未設定、または値に誤りがないか確認する
-
+異常時（401 / 403 など）: NAVITIME_API_KEY が未設定、または RapidAPI 側でサブスクライブ（無料プラン契約）が完了しているか確認する
 
 
 
