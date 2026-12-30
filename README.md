@@ -165,13 +165,15 @@ npm run dev
 # 1. 環境変数に各自で取得したAPIキーをセット
 export NAVITIME_API_KEY="<各自で取得したAPIキー>"
 
-# 2. 乗換API（route_transit）を直接呼び出して確認（例: 東京駅→新宿駅）
-curl -s -G "[https://navitime-route-totalnavi.p.rapidapi.com/route_transit](https://navitime-route-totalnavi.p.rapidapi.com/route_transit)" \
+# 2. 乗換API（route_transit）を直接呼び出して確認（例: 横浜駅→品川駅）
+curl -s -G "https://navitime-route-totalnavi.p.rapidapi.com/route_transit" \
   -H "x-rapidapi-key: ${NAVITIME_API_KEY}" \
   -H "x-rapidapi-host: navitime-route-totalnavi.p.rapidapi.com" \
-  --data-urlencode "start=35.681236,139.767125" \
-  --data-urlencode "goal=35.689607,139.700571" \
-  --data-urlencode "start_time=2026-12-30T19:00:00"
+  --data-urlencode "start=35.465786,139.622313" \
+  --data-urlencode "goal=35.628471,139.738760" \
+  --data-urlencode "start_time=2026-12-30T19:00:00" \
+  -w "\nHTTP_STATUS:%{http_code}\n"
+```
 
 正常時: HTTP 200 と経路情報の JSON（items 配列など）が返る
 
