@@ -47,10 +47,13 @@
 
 ### リポジトリのクローン
 
+### リポジトリのクローン
+
 ```bash
 git clone [https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git](https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git)
 cd ctrl-dev
 git checkout develop
+```
 
 お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
 
@@ -153,9 +156,17 @@ npm run dev
 
 - `NAVITIME_API_KEY`: `<各自で取得したAPIキー>`
 
+
 > **注意**
 > - APIキーの値は共有したり、`application.properties`・ソースコード・リポジトリ（GitHub）に直書きしたりしないでください。
 > - ターミナルで `bootRun` や `test` を実行する場合は、起動前に `export` してください。
+
+#### 各自での登録手順
+1. RapidAPI に各自でアカウント作成・ログインします。
+2. `NAVITIME Route (totalnavi)` の **Pricing** タブから、無料プラン（Basic / $0.00）を **Subscribe** します。
+   - **カード登録を求められた場合はそこで止め、共有チャットやリーダーに連絡して確認**してください。
+3. 画面上の `X-RapidAPI-Key`（各自の値）をコピーし、環境変数 `NAVITIME_API_KEY` に設定します。
+
 
 #### ターミナルでの設定・試し方（直接疎通確認）
 
@@ -178,6 +189,7 @@ curl -s -G "https://navitime-route-totalnavi.p.rapidapi.com/route_transit" \
 正常時: HTTP 200 と経路情報の JSON（items 配列など）が返る
 
 異常時（401 / 403 など）: NAVITIME_API_KEY が未設定、または RapidAPI 側でサブスクライブ（無料プラン契約）が完了しているか確認する
+
 
 
 
