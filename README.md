@@ -1,5 +1,5 @@
 
-
+# 後期審査会 チーム開発リポジトリ
 
 ### アプリテーマ：ポチッとカエル
 
@@ -45,6 +45,14 @@
 
 ## 6. 環境構築
 
+### リポジトリのクローン
+
+```bash
+git clone https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git
+cd ctrl-dev
+git checkout develop
+```
+
 お迎え連絡アプリのモノレポ構成（バックエンド／フロントエンド）です。
 
 ### ディレクトリ構成
@@ -70,7 +78,7 @@ psql -h localhost -U postgres -c "CREATE DATABASE pochitto_kaeru;"
 
 ```
 
-Homebrew 環境では `postgres` ユーザーが存在せず `-U postgres` が失敗することがあります。エラーが出たら、`-U` を自分の Mac のユーザー名（例: `utubari`）にして実行してください。
+Homebrew 環境では `postgres` ユーザーが存在せず `-U postgres` が失敗することがあります。エラーが出たら、`-U` を自分の Mac のユーザー名（例: `自分のユーザー名`）にして実行してください。
 
 必要に応じて `schema.sql` を手動適用してください。
 
@@ -131,3 +139,55 @@ npm run dev
 
 ブラウザで `http://localhost:5173/` を開き、画面表示と `/api/health/db` の疎通・CORS エラーがないことを確認する。
 起動直後や再起動前後に `DB疎通エラー: Failed to fetch` が出ても、バックエンド起動完了・ポート／CORS 状態が整った後に再読み込みして `DB疎通: ok（件数: 1）` になれば問題ありません。
+
+
+---
+
+
+
+### 乗換API（NAVITIME API）の環境変数設定と疎通確認
+
+経路検索機能では **NAVITIME API（RapidAPI）** を利用します。APIキーはチーム内で共有せず、**各自で RapidAPI のアカウントを作成して取得**し、必ず環境変数で渡してください。
+
+#### 環境変数名
+バックエンド（Eclipse の実行構成「環境」タブ、またはターミナル）に以下を設定します。
+
+- `NAVITIME_API_KEY`: `<各自で取得したAPIキー>`
+
+
+> **注意**
+> - APIキーの値は共有したり、`application.properties`・ソースコード・リポジトリ（GitHub）に直書きしたりしないでください。
+> - ターミナルで `bootRun` や `test` を実行する場合は、起動前に `export` してください。
+
+#### 各自での登録手順
+1. RapidAPI に各自でアカウント作成・ログインします。
+2. `NAVITIME Route (totalnavi)` の **Pricing** タブから、無料プラン（Basic / $0.00）を **Subscribe** します。
+   - **カード登録を求められた場合はそこで止め、共有チャットやリーダーに連絡して確認**してください。
+3. 画面上の `X-RapidAPI-Key`（各自の値）をコピーし、環境変数 `NAVITIME_API_KEY` に設定します。
+
+
+#### ターミナルでの設定・試し方（直接疎通確認）
+
+アプリ側に経路検索エンドポイントがまだ実装されていないため、ここでは環境変数を使って **NAVITIME API（`route_transit`）を直接呼び出して** 疎通確認を行います。
+
+```bash
+# 1. 環境変数に各自で取得したAPIキーをセット
+export NAVITIME_API_KEY="<各自で取得したAPIキー>"
+
+# 2. 乗換API（route_transit）を直接呼び出して確認（例: 横浜駅→品川駅）
+curl -s -G "https://navitime-route-totalnavi.p.rapidapi.com/route_transit" \
+  -H "x-rapidapi-key: ${NAVITIME_API_KEY}" \
+  -H "x-rapidapi-host: navitime-route-totalnavi.p.rapidapi.com" \
+  --data-urlencode "start=35.465786,139.622313" \
+  --data-urlencode "goal=35.628471,139.738760" \
+  --data-urlencode "start_time=2026-12-30T19:00:00" \
+  -w "\nHTTP_STATUS:%{http_code}\n"
+```
+
+正常時: HTTP 200 と経路情報の JSON（items 配列など）が返る
+
+異常時（401 / 403 など）: NAVITIME_API_KEY が未設定、または RapidAPI 側でサブスクライブ（無料プラン契約）が完了しているか確認する
+
+
+
+
