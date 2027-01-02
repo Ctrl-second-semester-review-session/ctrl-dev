@@ -36,6 +36,7 @@
 
 ## 4. 資料
 - 企画書・要件定義書・Notionのリンクは、個人名を含むためGitHubには記載せず、**講師に直接共有**しています
+- [コーディング規約](./docs/coding-guidelines.md)
 
 ## 5. 使用技術
 - **Frontend**: React / TypeScript
