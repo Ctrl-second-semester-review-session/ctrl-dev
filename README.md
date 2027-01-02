@@ -47,10 +47,8 @@
 
 ### リポジトリのクローン
 
-### リポジトリのクローン
-
 ```bash
-git clone [https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git](https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git)
+git clone https://github.com/Ctrl-second-semester-review-session/ctrl-dev.git
 cd ctrl-dev
 git checkout develop
 ```
